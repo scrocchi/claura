@@ -1,0 +1,47 @@
+#!/bin/bash
+set -u
+source_path=${BASH_SOURCE[0]}
+while [[ -L "$source_path" ]]; do
+    dest=$(readlink "$source_path") || exit 1
+    case "$dest" in
+        /*) source_path=$dest ;;
+        *) source_path=$(dirname "$source_path")/$dest ;;
+    esac
+done
+folder=$(cd "$(dirname "$source_path")" && pwd -P) || exit 1
+engine="$folder/../MacOS/claura-engine"
+if [[ ! -x "$engine" ]]; then engine="$folder/../.build/release/claura-engine"; fi
+case "${1:-open}" in
+    open) exec /usr/bin/open "$folder/../.." ;;
+    run)
+        shift
+        if [[ "${1:-}" = -- ]]; then shift; fi
+        if [[ $# = 0 ]]; then echo 'Usage: claura run -- command [args...]' >&2; exit 64; fi
+        session="run-$$-$RANDOM"
+        emit() { "$engine" emit "$1" "$session" "$$" </dev/null >/dev/null 2>&1 || true; }
+        trap 'emit end' EXIT
+        emit tool
+        "$@"
+        result=$?
+        if [[ $result = 0 ]]; then emit complete; else emit error; fi
+        exit "$result"
+        ;;
+    --help|-h|help)
+        cat <<'USAGE'
+claura                           Open Studio
+claura run -- command [args...]  Follow the lifetime of a process
+claura connect|disconnect cursor
+claura emit KIND ID              Publish a session event
+claura hook generic|cursor|claude  Read one JSON event from stdin
+claura set KEY VALUE | mix CHANNEL KEY VALUE
+claura sessions                      List connected sessions
+claura status|on|mute|off|regenerate|stop
+claura audition [complete|input|permission]
+claura preset NAME | save NAME | load NAME | list-presets
+claura play|preview --preset NAME [--frequency HZ] [--seed N]
+claura render-cue VOICE --output FILE.wav
+claura render --preset NAME --duration 120 --output FILE.wav
+USAGE
+        ;;
+    *) exec "$engine" "$@" ;;
+esac

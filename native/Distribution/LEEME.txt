@@ -1,0 +1,43 @@
+CLAURA 0.6.0   /   Generative Sonic Environments
+macOS 14 o superior · Apple Silicon · Edición de prueba local
+
+Esta versión lleva firma ad hoc. macOS puede bloquear las descargas sin
+notarización. Para distribución pública usa una versión firmada con Developer
+ID y notarizada por Apple.
+
+HOW_TO_INSTALL.md incluye la guía paso a paso.
+INSTALL_FOR_AGENTS.md contiene las instrucciones para agentes.
+
+1. Abre Install.command. Instala Claura para tu usuario, sin sudo ni Xcode.
+2. Abre Claura en Aplicaciones de tu usuario o ejecuta ~/.local/bin/claura
+3. Pulsa Escuchar y ajusta la mezcla. Elige un nombre para guardar la escena.
+4. Desde cualquier terminal prueba ~/.local/bin/claura run -- sleep 20
+
+Para usar el comando corto en la sesión de terminal actual:
+export PATH="$HOME/.local/bin:$PATH"
+
+Ajustes de ejemplo
+claura set mode reactive
+claura mix ocean level 24
+claura save litoral
+
+Cursor (opcional)
+claura connect cursor
+claura disconnect cursor
+
+En Orca u otros editores abre su terminal o configura una tarea con
+claura run -- comando argumentos
+Con este método solo se detectan el inicio, el final y el resultado.
+Si tu aplicación expone hooks puedes enviar eventos más detallados:
+claura emit planning proyecto-1
+claura emit writing proyecto-1
+claura emit complete proyecto-1
+claura emit end proyecto-1
+
+claura help muestra los comandos disponibles. claura off apaga el sonido.
+Los MP3 propios van en ~/Library/Application Support/Claura/sounds/
+Si ya usabas el plugin de Claura se conserva su directorio de datos.
+
+Para desinstalar cierra Claura y abre Uninstall.command. Conserva tus escenas
+y archivos. No se instalan servicios al iniciar sesión ni hooks automáticos.
+Motor procedural local. Basado en Claura de scrocchi, licencia MIT adjunta.

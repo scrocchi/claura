@@ -1,0 +1,18 @@
+{
+  "name": "claura",
+  "version": "0.5.0-local.1",
+  "description": "Local generative environments and MP3 playback for Claude Code and any terminal on macOS.",
+  "author": {
+    "name": "scrocchi",
+    "email": "projects@scrocchi.co"
+  },
+  "homepage": "https://github.com/scrocchi/claura",
+  "license": "MIT",
+  "keywords": [
+    "audio",
+    "ambient",
+    "focus",
+    "hooks",
+    "macos"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "claura-local",
+  "description": "Single-plugin marketplace for Claura, the macOS ambient-audio plugin for Claude Code.",
+  "owner": {
+    "name": "scrocchi"
+  },
+  "plugins": [
+    {
+      "name": "claura",
+      "source": "./",
+      "version": "0.5.0-local.1",
+      "description": "Ambient audio for Claude Code (macOS).",
+      "category": "productivity",
+      "tags": [
+        "audio",
+        "ambient",
+        "focus"
+      ]
+    }
+  ]
+}
